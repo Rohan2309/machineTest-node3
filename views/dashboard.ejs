@@ -1,0 +1,89 @@
+<div class="d-flex min-vh-100 bg-light">
+  <!-- Sidebar -->
+  <aside class="bg-white shadow-lg" style="width: 260px;">
+    <div class="p-4">
+      <h2 class="h5 fw-bold text-primary mb-4">Dashboard</h2>
+      <nav class="nav flex-column">
+        <a 
+          href="/dashboard" 
+          class="nav-link rounded mb-2 px-3 <%= (active === 'dashboard') ? 'bg-primary text-white' : 'text-dark' %>"
+        >
+          Home
+        </a>
+        <a 
+          href="/blogs" 
+          class="nav-link rounded mb-2 px-3 <%= (active === 'blogs') ? 'bg-primary text-white' : 'text-dark' %>"
+        >
+          Blogs
+        </a>
+        <% if (user.role === 'admin') { %>
+          <a 
+            href="/users" 
+            class="nav-link rounded mb-2 px-3 <%= (active === 'users') ? 'bg-primary text-white' : 'text-dark' %>"
+          >
+            Users
+          </a>
+        <% } %>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1 p-4">
+    <h1 class="h4 fw-bold mb-4">Welcome, <%= user.name %></h1>
+
+    <% if (user.role === 'admin') { %>
+      <div class="row g-4">
+        <!-- Total Users Card -->
+        <div class="col-md-6">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Total Users</h5>
+              <p class="display-6 fw-bold mb-3"><%= totalUsers %></p>
+              <a href="/users" class="text-primary fw-semibold text-decoration-none">Manage Users</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total Blogs Card -->
+        <div class="col-md-6">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Total Blogs</h5>
+              <p class="display-6 fw-bold mb-3"><%= totalBlogs %></p>
+              <a href="/blogs" class="text-primary fw-semibold text-decoration-none">Manage Blogs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="card shadow-sm border-0" style="max-width: 400px;">
+        <div class="card-body">
+          <h5 class="card-title fw-semibold">Your Blogs</h5>
+          <p class="display-6 fw-bold mb-3"><%= myBlogs %></p>
+          <a href="/blogs" class="text-primary fw-semibold text-decoration-none">View Blogs</a>
+        </div>
+      </div>
+    <% } %>
+  </main>
+</div>
+
+<style>
+  /* Sidebar Styling */
+  aside {
+    min-height: 100vh;
+  }
+  .nav-link {
+    transition: all 0.2s;
+  }
+  .nav-link:hover {
+    background-color: #1abc9c;
+    color: #fff !important;
+  }
+  .text-primary {
+    color: #1abc9c !important;
+  }
+  .card .text-primary:hover {
+    color: #16a085 !important;
+  }
+</style>

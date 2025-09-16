@@ -1,0 +1,47 @@
+<div class="container my-5">
+  <div class="card shadow p-4 rounded-4 mx-auto" style="max-width: 700px; border: none;">
+    <div class="mb-4 text-center">
+      <h1 class="fw-bold text-primary">Create Blog</h1>
+      <p class="text-muted small">Share your thoughts with the world</p>
+    </div>
+
+    <form action="/blogs/create" method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label fw-semibold text-secondary">Blog Title</label>
+        <input 
+          type="text" 
+          name="title" 
+          class="form-control form-control-lg rounded-3" 
+          placeholder="Enter a catchy title" 
+          required 
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold text-secondary">Content</label>
+        <textarea 
+          name="content" 
+          class="form-control form-control-lg rounded-3" 
+          placeholder="Write your blog content here..." 
+          rows="6" 
+          required
+        ></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold text-secondary">Upload Image (optional)</label>
+        <input 
+          type="file" 
+          name="image" 
+          class="form-control rounded-3" 
+        />
+      </div>
+
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-primary btn-lg rounded-3 shadow-sm">
+          Publish Blog
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
